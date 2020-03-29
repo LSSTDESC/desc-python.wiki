@@ -2,7 +2,7 @@ You may have additional packages or an updated version of a package that you wan
 
 * If this is a package of general interest, request the package be added to desc-python by opening an issue in desc-help.
 
-## If you would rather install the package(s) in your own area, there are some options:
+## If you would rather install the package(s) in your own area:
 
 * Create a full clone of the `desc` environment in your own area
     * ```
@@ -15,15 +15,51 @@ You may have additional packages or an updated version of a package that you wan
          conda activate <PathToYourDir>/mydesc
          conda install <Your Package> OR pip install <Your Package> 
       ```
-**OR**
 
-* Install your own local copy of a package against the desc-python conda environment:
-    * ```
-       source <pathto-desc-python-install>/etc/profile.d/conda.sh
-       conda activate desc
-       pip install --prefix <yourdirectory> <package>
-       export PYTHONPATH=<pathToYourDirectory>/<packageName>:$PYTHONPATH
-       
-       ```
+Here is a full concrete example at [NERSC](#NERSC)
+
+```
+source /global/common/software/lsst/common/mininconda/setup_current_python.sh
+conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydesc
+conda activate /global/common/software/lsst/users/heatherk/mydesc
+pip install https://github.com/LSSTDESC/firecrown.git
+```
+
+Now I have firecrown install in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
+```
+cd /global/common/software/lsst/users/heatherk
+git clone https://github.com/LSSTDESC/firecrown
+```
+Then I try a simple example:
+```
+cd firecrown/examples/des_y1_3x2pt
+firecrown compute des_y1_3x2pt.yaml
+Watch out! Here comes a firecrown!
+analysis id: 190918deca4946d8879ac0b3c3d19232
+loglike: -236.47695322891724
+```
+
+A similar example at [CC](#CC):
+```
+/pbs/home/h/hkelly(0)>source /pbs/throng/lsst/software/desc/common/miniconda/setup_current_python.sh
+(desc) /pbs/home/h/hkelly(0)>conda create --clone desc --prefix=$PWD/mydesc
+(desc) /pbs/home/h/hkelly(0)>conda activate /pbs/home/h/hkelly/mydesc
+(/pbs/home/h/hkelly/mydesc) /pbs/home/h/hkelly(0)>pip install git+https://github.com/LSSTDESC/firecrown.git
+```
+Now I have firecrown install in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
+```
+git clone https://github.com/LSSTDESC/firecrown
+```
+Then I try a simple example, first starting up an interactive session on a compute node:
+```
+qlogin -l sps=1,s_fsize=1G,s_cpu=1:00:00,s_rss=1G
+source /pbs/throng/lsst/software/desc/common/miniconda/setup_current_python.sh
+conda activate /pbs/home/h/hkelly/mydesc
+cd firecrown/examples/des_y1_3x2pt
+firecrown compute des_y1_3x2pt.yaml
+Watch out! Here comes a firecrown!
+analysis id: 190918deca4946d8879ac0b3c3d19232
+loglike: -236.47695322891724
+```
 
 ## Docker Coming Soon...
