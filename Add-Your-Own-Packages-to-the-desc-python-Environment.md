@@ -3,7 +3,7 @@ You may have additional packages or an updated version of a package that you wan
 * If this is a package of general interest, request the package be added to desc-python by opening an issue in desc-help.
 
 ## If you would rather install the package(s) in your own area:
-NOTE: Your new area will not be immediately available from jupyter at NERSC (more soon...)
+NOTE: To use your new environment in jupyter.nersc.gov, [see below](https://github.com/LSSTDESC/desc-python/wiki/Add-Your-Own-Packages-to-the-desc-python-Environment/#Jupyter)
 
 * Create a full clone of the `desc` environment in your own area
     * ```
@@ -62,5 +62,20 @@ Watch out! Here comes a firecrown!
 analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
+
+## Using your Cloned Conda Environment in [Jupyter](#Jupyter) At NERSC
+
+Once you have your conda environment installed, you can use this in jupyter.nersc.gov by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  In bash:
+
+`export DESCUSERENV=<FullPathToYourCondaEnv>`
+
+Example:
+
+`export DESCUSERENV=/global/common/software/lsst/users/heatherk/mydesc`
+
+With the `DESCUSERENV` environment variable set, the next time you start the `desc-python` jupyter kernel, you will be using your own environment, rather than the official `desc-python`.
+
+NOTE: If you have previously set `DESCPYTHONPATH`, it is strongly recommended that you remove the `DESCPYTHONPATH` environment variable from your `$HOME/.bashrc` (or `$HOME/.bashrc.ext`).  This feature is currently deprecated as we see how the new `DESCUSERENV` works out.
+
 
 ## Docker Coming Soon...
