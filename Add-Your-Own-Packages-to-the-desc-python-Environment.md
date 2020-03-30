@@ -3,7 +3,7 @@ You may have additional packages or an updated version of a package that you wan
 * If this is a package of general interest, request the package be added to desc-python by opening an issue in desc-help.
 
 ## If you would rather install the package(s) in your own area:
-NOTE: To use your new environment in jupyter.nersc.gov, [see below](#using~your~conda~env~in~jupyter~at~nersc)
+NOTE: To use your new environment in jupyter.nersc.gov, [see below](#jupyter-at-nersc)
 
 * Create a full clone of the `desc` environment in your own area
     * ```
@@ -63,7 +63,7 @@ analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
 
-## Using Your Conda Env in Jupyter At NERSC
+## Jupyter At NERSC
 
 Once you have your conda environment installed, you can use this in jupyter.nersc.gov by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  In bash:
 
