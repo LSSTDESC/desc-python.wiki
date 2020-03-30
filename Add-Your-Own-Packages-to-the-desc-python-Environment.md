@@ -3,6 +3,7 @@ You may have additional packages or an updated version of a package that you wan
 * If this is a package of general interest, request the package be added to desc-python by opening an issue in desc-help.
 
 ## If you would rather install the package(s) in your own area:
+NOTE: Your new area will not be immediately available from jupyter at NERSC (more soon...)
 
 * Create a full clone of the `desc` environment in your own area
     * ```
