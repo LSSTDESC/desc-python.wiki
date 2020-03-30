@@ -20,7 +20,7 @@ NOTE: To use your new environment in jupyter.nersc.gov, [see below](#jupyter-at-
 Here is a full concrete example at NERSC
 
 ```
-source /global/common/software/lsst/common/mininconda/setup_current_python.sh
+source /global/common/software/lsst/common/miniconda/setup_current_python.sh
 conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydesc
 conda activate /global/common/software/lsst/users/heatherk/mydesc
 pip install https://github.com/LSSTDESC/firecrown.git
