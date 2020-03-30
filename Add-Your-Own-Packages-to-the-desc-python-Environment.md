@@ -17,7 +17,7 @@ NOTE: To use your new environment in jupyter.nersc.gov, [see below](#using~your~
          conda install <Your Package> OR pip install <Your Package> 
       ```
 
-Here is a full concrete example at #NERSC
+Here is a full concrete example at NERSC
 
 ```
 source /global/common/software/lsst/common/mininconda/setup_current_python.sh
@@ -40,7 +40,7 @@ analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
 
-A similar example at #CC:
+A similar example at CC:
 ```
 /pbs/home/h/hkelly(0)>source /pbs/throng/lsst/software/desc/common/miniconda/setup_current_python.sh
 (desc) /pbs/home/h/hkelly(0)>conda create --clone desc --prefix=$PWD/mydesc
