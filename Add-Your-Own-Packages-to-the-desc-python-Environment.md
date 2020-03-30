@@ -3,7 +3,7 @@ You may have additional packages or an updated version of a package that you wan
 * If this is a package of general interest, request the package be added to desc-python by opening an issue in desc-help.
 
 ## If you would rather install the package(s) in your own area:
-NOTE: To use your new environment in jupyter.nersc.gov, [see below](https://github.com/LSSTDESC/desc-python/wiki/Add-Your-Own-Packages-to-the-desc-python-Environment/#Jupyter)
+NOTE: To use your new environment in jupyter.nersc.gov, [see below](#Jupyter)
 
 * Create a full clone of the `desc` environment in your own area
     * ```
@@ -17,7 +17,7 @@ NOTE: To use your new environment in jupyter.nersc.gov, [see below](https://gith
          conda install <Your Package> OR pip install <Your Package> 
       ```
 
-Here is a full concrete example at [NERSC](#NERSC)
+Here is a full concrete example at #NERSC
 
 ```
 source /global/common/software/lsst/common/mininconda/setup_current_python.sh
@@ -40,7 +40,7 @@ analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
 
-A similar example at [CC](#CC):
+A similar example at #CC:
 ```
 /pbs/home/h/hkelly(0)>source /pbs/throng/lsst/software/desc/common/miniconda/setup_current_python.sh
 (desc) /pbs/home/h/hkelly(0)>conda create --clone desc --prefix=$PWD/mydesc
@@ -63,7 +63,7 @@ analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
 
-## Using your Cloned Conda Environment in [Jupyter](#Jupyter) At NERSC
+## Using your Cloned Conda Environment in #Jupyter At NERSC
 
 Once you have your conda environment installed, you can use this in jupyter.nersc.gov by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  In bash:
 
