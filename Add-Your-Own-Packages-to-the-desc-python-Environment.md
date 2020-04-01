@@ -23,7 +23,7 @@ Here is a full concrete example at NERSC
 source /global/common/software/lsst/common/miniconda/setup_current_python.sh
 conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydesc
 conda activate /global/common/software/lsst/users/heatherk/mydesc
-pip install https://github.com/LSSTDESC/firecrown.git
+pip install git+https://github.com/LSSTDESC/firecrown.git
 ```
 
 Now I have firecrown install in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
