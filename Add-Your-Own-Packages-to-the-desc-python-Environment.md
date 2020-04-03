@@ -62,8 +62,8 @@ Watch out! Here comes a firecrown!
 analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
-## Developer mode
-If a package is included in cloned env, the logical steps would be
+## Developer mode (not thoroughly checked)
+If a package is included in a cloned env, the logical steps would be
 ```
 conda uninstall <package> --force
 git clone <package>
