@@ -62,7 +62,14 @@ Watch out! Here comes a firecrown!
 analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
-
+## Developer mode
+If a package is included in cloned env, the logical steps would be
+```
+conda uninstall <package> --force
+git clone <package>
+cd <package> && pip install --no-deps -e .
+```
+ 
 ## Jupyter At NERSC
 
 Once you have your conda environment installed, you can use this in jupyter.nersc.gov by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  In bash:
