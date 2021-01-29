@@ -7,8 +7,7 @@ NOTE: To use your new environment in jupyter.nersc.gov, [see below](#jupyter-at-
 
 * Create a full clone of the `desc` environment in your own area
     * ```
-       source <pathto-desc-python-install>/etc/profile.d/conda.sh
-       conda activate desc
+       source /global/common/software/lsst/common/miniconda/setup_current_python.sh
        conda create --clone desc -p <PathToYourDir>/mydesc
       ```
     * Activate your new environment and add your desired packages
