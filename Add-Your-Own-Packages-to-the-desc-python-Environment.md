@@ -1,6 +1,8 @@
+If you are new to DESC and DESC python environments, please consult our related documentation for [NERSC](https://confluence.slac.stanford.edu/display/LSSTDESC/Getting+Started+at+NERSC) or [IN2P3](https://doc.lsst.eu/).
+
 You may have additional packages or an updated version of a package that you want to install alongside desc-python.
 
-* If this is a package of general interest, request the package be added to desc-python by opening an issue in desc-help.
+* If this is a package of general interest, please consult within your Working Groups and then request the package be added to desc-python by opening an issue in desc-help.
 
 ## If you would rather install the package(s) in your own area:
 NOTE: To use your new environment in jupyter.nersc.gov, [see below](#jupyter-at-nersc)
@@ -71,7 +73,7 @@ cd <package> && pip install --no-deps -e .
  
 ## Jupyter At NERSC
 
-Once you have your conda environment installed, you can use this in jupyter.nersc.gov by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  In bash:
+Once you have your conda environment installed, you can use this environment in [jupyter.nersc.gov](http://jupyter.nersc.gov) by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  In bash:
 
 `export DESCUSERENV=<FullPathToYourCondaEnv>`
 
