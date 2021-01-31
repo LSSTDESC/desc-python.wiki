@@ -5,7 +5,7 @@ You may have additional packages or an updated version of a package that you wan
 * If this is a package of general interest, please consult within your Working Groups and then request the package be added to desc-python by opening an issue in desc-help.
 
 ## If you would rather install the package(s) in your own area:
-NOTE: To use your new environment in jupyter.nersc.gov, [see below](#jupyter-at-nersc)
+NOTE: After following the instructions here, to use your new environment in jupyter.nersc.gov, [see below](#jupyter-at-nersc)
 
 * Create a full clone of the `desc` environment in your own area
     * ```
@@ -24,7 +24,7 @@ Here is a full concrete example at NERSC
 source /global/common/software/lsst/common/miniconda/setup_current_python.sh
 conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydesc
 conda activate /global/common/software/lsst/users/heatherk/mydesc
-pip install git+https://github.com/LSSTDESC/firecrown.git
+conda install -c conda-forge firecrown
 ```
 
 Now I have firecrown install in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
@@ -73,7 +73,7 @@ cd <package> && pip install --no-deps -e .
  
 ## Jupyter At NERSC
 
-Once you have your conda environment installed, you can use this environment in [jupyter.nersc.gov](http://jupyter.nersc.gov) by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  In bash:
+Once you have your conda environment installed, you can use this environment in [jupyter.nersc.gov](http://jupyter.nersc.gov) by setting a new environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  If using the bash shell, then you would add this to your $HOME/.bashrc (create this file if it does not already exist):
 
 `export DESCUSERENV=<FullPathToYourCondaEnv>`
 
