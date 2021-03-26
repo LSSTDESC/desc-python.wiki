@@ -4,7 +4,7 @@ You may have additional packages or an updated version of a package that you wan
 
 * If this is a package of general interest, please consult within your Working Groups and then request the package be added to desc-python by [opening an issue in desc-help](https://github.com/LSSTDESC/desc-help/issues).
 
-## If you would rather install the package(s) in your own area:
+## To install the package(s) in your own conda environment:
 
 * Create a full clone of the `desc` environment in your own area (this will take a few minutes)
     * ```
@@ -14,10 +14,11 @@ You may have additional packages or an updated version of a package that you wan
     * Activate your new environment and add your desired packages
       ```
          conda activate <PathToYourDir>/mydesc
-         conda install <Your Package> OR pip install <Your Package> 
+         conda install <Your Package> OR pip install <Your Package> OR mamba install <Your Package>
       ```
 
-* To enable your cloned environment automatically when using the desc-python env, including when using Jupyter at NERSC, you need to set up an environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  If using bash, you would add this to your $HOME/.bashrc (create this file if it does not already exist):
+* To enable your cloned environment automatically when using the desc-python env, including when using Jupyter at NERSC, you need to set up an environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  
+If using bash, you would add this to your $HOME/.bashrc (create this file if it does not already exist):
 
 `export DESCUSERENV=<FullPathToYourCondaEnv>`
 
@@ -35,10 +36,29 @@ Here is a full concrete example at NERSC
 python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
 conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydesc
 conda activate /global/common/software/lsst/users/heatherk/mydesc
+conda install -c conda-forge astrocats
+```
+Now your package(s) are installed in your personal desc conda environment:
+* Set up the `DESCUSERENV` environment variable, then you can enable your desc conda env by doing:
+```
+python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
+```
+* If you later decide to ignore or discard your desc conda environment, just unset `DESCUSERENV` and the next time you enable `desc-python` you will be using the default desc conda environment.
+
+
+
+
+### Example Installing Firecrown
+
+Assuming you have already set up your own desc conda environment, and set your DESCUSERENV env variable, you can add any additional packages by doing:
+
+```
+python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
 conda install -c conda-forge firecrown
 ```
 
-Now I have firecrown install in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
+
+Now I have firecrown installed in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
 ```
 cd /global/common/software/lsst/users/heatherk
 git clone https://github.com/LSSTDESC/firecrown
@@ -52,14 +72,14 @@ analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
 
-A similar example at CC:
+A similar example starting from the default desc-python environment at CC:
 ```
 /pbs/home/h/hkelly(0)>source /pbs/throng/lsst/software/desc/common/miniconda/setup_current_python.sh
 (desc) /pbs/home/h/hkelly(0)>conda create --clone desc --prefix=$PWD/mydesc
 (desc) /pbs/home/h/hkelly(0)>conda activate /pbs/home/h/hkelly/mydesc
 (/pbs/home/h/hkelly/mydesc) /pbs/home/h/hkelly(0)>pip install git+https://github.com/LSSTDESC/firecrown.git
 ```
-Now I have firecrown install in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
+Now I have firecrown installed in my own `mydesc` conda environment.  To give it a try, I need the examples available in the firecrown git repo, so I clone it into my own area:
 ```
 git clone https://github.com/LSSTDESC/firecrown
 ```
@@ -74,7 +94,7 @@ Watch out! Here comes a firecrown!
 analysis id: 190918deca4946d8879ac0b3c3d19232
 loglike: -236.47695322891724
 ```
-## Developer mode (not thoroughly checked)
+## TBD Developer mode (not thoroughly checked)
 If a package is included in a cloned env, the logical steps would be
 ```
 conda uninstall <package> --force
