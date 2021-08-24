@@ -6,7 +6,7 @@ You may have additional packages or an updated version of a package that you wan
 
 ## To install the package(s) in your own conda environment:
 
-* Create a full clone of the `desc` environment in your own area (this will take a few minutes)
+* Create a full clone of the `lsst-scipipe` environment in your own area (this will take a few minutes).  You will want to note the environment name after running `start-kernel-cli.py` and use it when running `conda create --clone`
     * ```
        python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-stack-weekly
        conda create --clone lsst-scipipe-0.6.0 -p <PathToYourDir>/mydescstack
@@ -37,8 +37,8 @@ conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydescs
 conda activate /global/common/software/lsst/users/heatherk/mydescstack
 conda install -c conda-forge astrocats
 ```
-Now your package(s) are installed in your personal desc conda environment:
-* Set up the `DESCSTACKUSERENV` environment variable, then you can enable your desc conda env by doing:
+Now your package(s) are installed in your personal desc-stack conda environment:
+* Set up the `DESCSTACKUSERENV` environment variable, then you can enable your desc-stack conda env by doing:
 ```
 python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-stack-weekly
 ```
