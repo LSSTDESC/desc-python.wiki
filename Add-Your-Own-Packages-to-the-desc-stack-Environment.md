@@ -16,9 +16,12 @@ You may have additional packages or an updated version of a package that you wan
          conda activate <PathToYourDir>/mydescstack
          conda install <Your Package> OR pip install <Your Package> OR mamba install <Your Package>
       ```
+Your current NERSC session now has your cloned conda environment set up and it is ready to use.
 
-* To enable your cloned environment automatically when using the desc-stack env, including when using Jupyter at NERSC, you need to set up an environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  
-If using bash, you would add this to your $HOME/.bashrc (create this file if it does not already exist):
+### Set up DESCSTACKUSERENV env variable
+
+* To enable your cloned environment automatically the next time you set up the `desc-stack-weekly` env, including when using Jupyter at NERSC, you need to set up an environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  
+If using bash, you would add this to your `$HOME/.bashrc` or `$HOME/.bashrc.ext` (create this file if it does not already exist):
 
 `export DESCSTACKUSERENV=<FullPathToYourCondaEnv>`
 
@@ -26,8 +29,9 @@ Example:
 
 `export DESCSTACKUSERENV=/global/common/software/lsst/users/heatherk/mydescstack`
 
-With the `DESCSTACKUSERENV` environment variable set, the next time you start the `desc-stack-weekly` jupyter kernel, you will be using your own environment, rather than the official `desc-stack-weekly`.
- 
+With the `DESCSTACKUSERENV` environment variable set, the next time you start the `desc-stack-weekly` jupyter kernel, or in a new session on Cori, you will be using your own cloned environment, rather than the official `desc-stack-weekly`.
+
+## Full Example
 
 Here is a full concrete example at NERSC
 
@@ -37,9 +41,8 @@ conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydescs
 conda activate /global/common/software/lsst/users/heatherk/mydescstack
 conda install -c conda-forge astrocats
 ```
-Now your package(s) are installed in your personal desc-stack conda environment:
-* Set up the `DESCSTACKUSERENV` environment variable, then you can enable your desc-stack conda env by doing:
-```
-python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-stack-weekly
-```
-* If you later decide to ignore or discard your desc conda environment, just unset `DESCSTACKUSERENV` and the next time you enable `desc-stack-weekly` you will be using the default desc conda environment.
+Now your package(s) are installed in your personal clone of the desc-stack-weekly conda environment.  Your cloned conda environment is set up and ready to use in your current NERSC session.  
+
+* In order to enable your cloned environment the next time you set up `desc-stack-weekly` or in jupyter.nersc.gov, you should set up a `DESCSTACKUSERENV` environment variable in your `$HOME/.bashrc` or $HOME/.bashrc.ext`, as described above.
+
+* If you later decide to ignore or discard your cloned desc conda environment, just unset or remove `DESCSTACKUSERENV` and the next time you enable`desc-stack-weekly` you will be using the default desc conda environment.
