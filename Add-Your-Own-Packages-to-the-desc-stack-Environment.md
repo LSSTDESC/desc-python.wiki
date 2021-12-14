@@ -6,11 +6,12 @@ You may have additional packages or an updated version of a package that you wan
 
 ## To install the package(s) in your own conda environment:
 
-* Create a full clone of the `lsst-scipipe` environment in your own area (this will take a few minutes).  You will want to note the environment name after running `start-kernel-cli.py` and use it when running `conda create --clone`
+* Create a full clone of the `lsst-scipipe` environment in your own area (this will take a few minutes).  You will want to note the environment name after running `start-kernel-cli.py` and use it when running `conda create --clone`  
     * ```
        python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-stack-weekly
        conda create --clone lsst-scipipe-0.6.0 -p <PathToYourDir>/mydescstack
       ```
+      **Please note that `lsst-scipipe-0.6.0` is just an example, the version of the LSST Science Pipelines associated with `desc-stack` changes as we upgrade to more recent weekly builds.**
     * Activate your new environment and add your desired packages
       ```
          conda activate <PathToYourDir>/mydescstack
