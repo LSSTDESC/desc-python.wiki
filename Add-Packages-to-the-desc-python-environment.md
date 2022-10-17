@@ -9,7 +9,7 @@ You may have additional packages or an updated version of a package that you wan
 * Create a full clone of the `desc` environment in your own area (this will take a few minutes)
     * ```
        python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
-       conda create --clone desc -p <PathToYourDir>/mydesc
+       conda create --clone base -p <PathToYourDir>/mydesc
       ```
     * Activate your new environment and add your desired packages
       ```
@@ -34,7 +34,7 @@ Here is a full concrete example at NERSC
 
 ```
 python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
-conda create --clone desc -p /global/common/software/lsst/users/heatherk/mydesc
+conda create --clone base -p /global/common/software/lsst/users/heatherk/mydesc
 conda activate /global/common/software/lsst/users/heatherk/mydesc
 conda install -c conda-forge astrocats
 ```
