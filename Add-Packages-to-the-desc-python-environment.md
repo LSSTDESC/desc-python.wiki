@@ -14,7 +14,7 @@ You may have additional packages or an updated version of a package that you wan
     * Activate your new environment and add your desired packages
       ```
          conda activate <PathToYourDir>/mydesc
-         conda install <Your Package> OR pip install <Your Package> OR mamba install <Your Package>
+         mamba install <Your Package> OR pip install <Your Package> OR mamba install <Your Package>
       ```
 
 * To enable your cloned environment automatically when using the desc-python env, including when using Jupyter at NERSC, you need to set up an environment variable in your NERSC `$HOME/.bashrc` or `$HOME/.cshrc`.  
@@ -36,7 +36,7 @@ Here is a full concrete example at NERSC
 python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
 conda create --clone base -p /global/common/software/lsst/users/heatherk/mydesc
 conda activate /global/common/software/lsst/users/heatherk/mydesc
-conda install -c conda-forge astrocats
+mamba install -c conda-forge astrocats
 ```
 Now your package(s) are installed in your personal desc conda environment:
 * Set up the `DESCUSERENV` environment variable, then you can enable your desc conda env by doing:
@@ -54,7 +54,7 @@ Assuming you have already set up your own desc conda environment, and set your D
 
 ```
 python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
-conda install -c conda-forge firecrown
+mamba install -c conda-forge firecrown
 ```
 
 
