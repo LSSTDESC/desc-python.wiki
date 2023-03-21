@@ -2,8 +2,24 @@ If you are new to DESC and DESC python environments, please consult our related 
 
 You may have additional packages or an updated version of a package that you want to install alongside desc-stack (or desc-stack-weekly or desc-stack-weekly-latest).
 
-* If this is a package of general interest, please consult within your Working Groups and then request the package be added to desc-python by [opening an issue in desc-help](https://github.com/LSSTDESC/desc-help/issues).
+* If this is a package of general interest, please consult within your Working Groups and then request the package be added to desc-python and/or desc-stack by [opening an issue in desc-help](https://github.com/LSSTDESC/desc-help/issues).
 
+## To add package(s) locally to your desc-stack environment:
+Create a directory to store the installation artifacts associated with your new packages, update the PYTHONUSERBASE environment variable and then pip install the packages you wish to add.
+* ```
+       python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-stack-weekly
+       mkdir <MyLocalInstallArea>
+       export PYTHONUSERBASE=$PWD/<MyLocalInstallArea>
+       pip install --user <packagename>
+       export PATH=$PYTHONUSERBASE/bin:$PATH
+       export PYTHONPATH=$PYTHONUSERBASE/lib/python3.10/site-pacakges:$PYTHONPATH
+  ```
+
+
+
+
+
+# Deprecated Instructions Below
 ## To install the package(s) in your own conda environment:
 
 * Create a full clone of the `lsst-scipipe` environment in your own area (this will take a few minutes).  You will want to note the environment name after running `start-kernel-cli.py` and use it when running `conda create --clone`  
