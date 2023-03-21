@@ -12,7 +12,7 @@ Create a directory to store the installation artifacts associated with your new 
        export PYTHONUSERBASE=$PWD/<MyLocalInstallArea>
        pip install --user <packagename>
        export PATH=$PYTHONUSERBASE/bin:$PATH
-       export PYTHONPATH=$PYTHONUSERBASE/lib/python3.10/site-pacakges:$PYTHONPATH
+       export PYTHONPATH=$PYTHONUSERBASE/lib/python3.10/site-packages:$PYTHONPATH
   ```
 
 
