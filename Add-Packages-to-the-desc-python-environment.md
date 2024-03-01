@@ -4,7 +4,24 @@ You may have additional packages or an updated version of a package that you wan
 
 * If this is a package of general interest, please consult within your Working Groups and then request the package be added to desc-python by [opening an issue in desc-help](https://github.com/LSSTDESC/desc-help/issues).
 
-## To install the package(s) in your own conda environment:
+## First Way To install additional package(s) for use with desc-python
+```
+python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
+cd $SCRATCH   # I just chose SCRATCH.. you could use another area
+mkdir <yourInstallArea>
+export PYTHONUSERBASE=$PWD/<yourInstallArea>   # This will cause pip's --user install to use this new directory
+pip install --user --no-build-isolation <NewPackage>
+export PATH=$PYTHONUSERBASE/bin:$PATH           
+export PYTHONPATH=$PYTHONUSERBASE/lib/python3.11/site-packages:$PYTHONPATH    # May need to modify python3.11 
+```
+To enable your installed packages the next time you set up desc-python, you will need to:
+```
+export PYTHONUSERBASE=<fullPathtoYourInstallArea>
+export PATH=$PYTHONUSERBASE/bin:$PATH
+export PYTHONPATH=$PYTHONUSERBASE/lib/python3.11/site-packages:$PYTHONPATH
+```
+
+## Another Way To install the package(s) in your own conda environment:
 
 * Create a full clone of the `desc` environment in your own area (this will take a few minutes)
     * ```
