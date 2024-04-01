@@ -6,19 +6,16 @@ You may have additional packages or an updated version of a package that you wan
 
 ## First Way To install additional package(s) for use with desc-python
 ```
-python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
 cd $SCRATCH   # I just chose SCRATCH.. you could use another area
 mkdir <yourInstallArea>
-export PYTHONUSERBASE=$PWD/<yourInstallArea>   # This will cause pip's --user install to use this new directory
+export DESCPYTHONUSERBASE=$PWD/<yourInstallArea>   # This env var is recognized by the desc-python setup, so --user installs will use this dir
+# For desc-python-bleed, use DESCPYTHONBLEEDUSERAREA.  For desc-stack-weekly or desc-stack-weekly-latest, use DESCSTACKUSERBASE
+python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
 pip install --user --no-build-isolation <NewPackage>
-export PATH=$PYTHONUSERBASE/bin:$PATH           
-export PYTHONPATH=$PYTHONUSERBASE/lib/python3.11/site-packages:$PYTHONPATH    # May need to modify python3.11 
 ```
-To enable your installed packages the next time you set up desc-python, you will need to:
+To enable your installed packages the next time you set up desc-python in Jupyter or on the command line, you will need to set the following in your $HOME/.bashrc:
 ```
-export PYTHONUSERBASE=<fullPathtoYourInstallArea>
-export PATH=$PYTHONUSERBASE/bin:$PATH
-export PYTHONPATH=$PYTHONUSERBASE/lib/python3.11/site-packages:$PYTHONPATH
+export DESCPYTHONUSERBASE=<fullPathtoYourInstallArea>
 ```
 
 ## Another Way To install the package(s) in your own conda environment:
