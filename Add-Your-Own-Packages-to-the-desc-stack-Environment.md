@@ -5,18 +5,20 @@ You may have additional packages or an updated version of a package that you wan
 * If this is a package of general interest, please consult within your Working Groups and then request the package be added to desc-python and/or desc-stack by [opening an issue in desc-help](https://github.com/LSSTDESC/desc-help/issues).
 
 ## To add package(s) locally to your desc-stack environment:
-Create a directory to store the installation artifacts associated with your new packages, update the PYTHONUSERBASE environment variable and then pip install the packages you wish to add.
+Create a directory to store the installation artifacts associated with your new packages, create the DESCSTACKUSERBASE environment variable and then pip install the packages you wish to add.
 * ```
-       python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-stack-weekly
-       mkdir <MyLocalInstallArea>
-       export PYTHONUSERBASE=$PWD/<MyLocalInstallArea>
-       pip install --user <packagename>
-       export PATH=$PYTHONUSERBASE/bin:$PATH
-       export PYTHONPATH=$PYTHONUSERBASE/lib/python3.10/site-packages:$PYTHONPATH
+   cd $SCRATCH   # I just chose SCRATCH.. you could use another area
+   mkdir <yourInstallArea>
+   export DESCSTACKUSERBASE=$PWD/<yourInstallArea>   # This env var is recognized by the desc-stack-weekly setup, so --user installs will use this dir
+   # For desc-python, use DESCPYTHONUSERAREA.  For desc-python-bleed, use DESCPYTHONBLEEDUSERBASE
+   python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-stack-weekly
+   pip install --user --no-build-isolation <NewPackage>
   ```
+To enable your installed packages the next time you set up desc-stack-weekly in Jupyter or on the command line, you will need to set the following in your $HOME/.bashrc:
 
-
-
+```
+export DESCSTACKUSERBASE=<fullPathtoYourInstallArea>
+```
 
 
 # Deprecated Instructions Below
