@@ -13,6 +13,11 @@ export DESCPYTHONUSERBASE=$PWD/<yourInstallArea>   # This env var is recognized 
 python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
 pip install --user --no-build-isolation <NewPackage>
 ```
+If you are installing a package from source code rather than from PyPI, first obtain a copy of the source code, enter the package directory and pip install by doing:
+```
+python3 -m pip install --user --no-build-isolation .
+``` 
+
 To enable your installed packages the next time you set up desc-python in Jupyter or on the command line, you will need to set the following in your $HOME/.bashrc:
 ```
 export DESCPYTHONUSERBASE=<fullPathtoYourInstallArea>
