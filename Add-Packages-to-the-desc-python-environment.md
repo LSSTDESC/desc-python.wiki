@@ -9,7 +9,7 @@ You may have additional packages or an updated version of a package that you wan
 cd $SCRATCH   # I just chose SCRATCH.. you could use another area
 mkdir <yourInstallArea>
 export DESCPYTHONUSERBASE=$PWD/<yourInstallArea>   # This env var is recognized by the desc-python setup, so --user installs will use this dir
-# For desc-python-bleed, use DESCPYTHONBLEEDUSERAREA.  For desc-stack-weekly or desc-stack-weekly-latest, use DESCSTACKUSERBASE
+# For desc-python-bleed, use DESCPYTHONBLEEDUSERBASE.  For desc-stack-weekly or desc-stack-weekly-latest, use DESCSTACKUSERBASE
 python /global/common/software/lsst/common/miniconda/start-kernel-cli.py desc-python
 pip install --user --no-build-isolation <NewPackage>
 ```
